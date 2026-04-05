@@ -1,0 +1,59 @@
+# ============================================================
+# Sanskrit RAG Pipeline — Configuration
+# ============================================================
+
+# ----------------------------------------------------------
+# Chunking
+# ----------------------------------------------------------
+chunking:
+  chunk_size: 700          # maximum characters per chunk
+  chunk_overlap: 150       # overlap between consecutive chunks
+  separators:              # priority-ordered split points
+    - "\n\n"               # paragraph / story boundary
+    - "॥"                  # verse-end marker (double danda)
+    - "।"                  # sentence-end marker (single danda)
+    - "\n"                 # line break
+    - " "                  # word boundary
+    - ""                   # character-level fallback
+
+# ----------------------------------------------------------
+# Embedding model
+# ----------------------------------------------------------
+embedding:
+  model_name: "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
+  dimensions: 768
+  device: "cpu"
+  normalize_embeddings: true
+
+# ----------------------------------------------------------
+# Vector store (FAISS)
+# ----------------------------------------------------------
+vector_store:
+  index_type: "FlatL2"     # exact L2 search, CPU-friendly
+  index_path: "vector_store/faiss.index"
+  metadata_path: "vector_store/metadata.json"
+
+# ----------------------------------------------------------
+# Retriever
+# ----------------------------------------------------------
+retriever:
+  top_k: 5                 # number of chunks to retrieve per query
+
+# ----------------------------------------------------------
+# Generator (LLM)
+# ----------------------------------------------------------
+generator:
+  model_name: "google/flan-t5-base"   # CPU-friendly instruction-tuned model
+  device: "cpu"
+  max_new_tokens: 256
+  temperature: 0.2
+
+# ----------------------------------------------------------
+# Data paths
+# ----------------------------------------------------------
+data:
+  input_dir: "data"        # folder containing Sanskrit source documents
+  supported_extensions:
+    - ".txt"
+    - ".pdf"
+    - ".docx"
